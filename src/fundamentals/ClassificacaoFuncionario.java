@@ -1,5 +1,6 @@
 package fundamentals;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ClassificacaoFuncionario {
@@ -30,17 +31,31 @@ public class ClassificacaoFuncionario {
 		}
 		
 		
-		public  static double readSalary(Scanner input) {
-			double salary;
+		public static double readSalary(Scanner input) {
+
+		    double salary = 0;
+
+		    do {
+		        try {
+		            System.out.println("Type your salary greater than zero");
+		            salary = input.nextDouble();
+
+		            if (salary <= 0) {
+		                System.out.println("Salary must be greater than zero!");
+		            }
+
+		        } catch (InputMismatchException e) {
+
+		            System.out.println("Invalid input! Please enter a number.");
+
+		            input.nextLine();
+		        }
+
+		    } while (salary <= 0);
+
+		    return salary;
+		}
 		
-		do {
-			System.out.println("Type your salary greater than zero");
-			salary=input.nextDouble();
-			
-		} while (salary<=0);
-		return salary;
-		
-	}
 		
 		public static int readTime(Scanner input) {
 		 int time;
