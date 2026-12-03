@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-public abstract class  Employee {
+public abstract class  Employee implements Taxable {
 
 	private String name;
 	private double salary;
@@ -44,7 +44,7 @@ public abstract class  Employee {
 		if(salary>0) {
 			this.salary = salary;
 		} else {
-	        System.out.println("Salary must be greater than zero!");
+	       throw new IllegalArgumentException( "Salary must be greater than zero!");
 	    }
 	}
 
@@ -69,9 +69,11 @@ public abstract class  Employee {
 	}
 	
 	public double calculateNewSalary() {
-		if(getYearsOfService() >=5) {
+		long years=getYearsOfService();
+		
+		if(years >=5) {
 			return salary *1.20;
-		}else if(getYearsOfService() >=3) {
+		}else if(years >=3) {
 			return salary * 1.10;
 		}
 		return salary * 1.05;
@@ -84,7 +86,14 @@ public abstract class  Employee {
 		return adjustedSalary+bonus-tax;
 	}
 	
-	
+	@Override
+	public String toString() {
+	    return "Employee{" +
+	            "name='" + name + '\'' +
+	            ", salary=" + salary +
+	            ", hireDate=" + hireDate +
+	            '}';
+	}
 	
 	
 }
