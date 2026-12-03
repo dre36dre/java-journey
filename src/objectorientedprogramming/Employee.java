@@ -4,18 +4,18 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-public class Funcionario {
+public abstract class  Employee {
 
 	private String name;
 	private double salary;
 	private LocalDate hireDate;
-	DateTimeFormatter dateTimeFormatter;
 	
 	
-	long yearsOfService=ChronoUnit.YEARS.between(hireDate, LocalDate.now());
+	public long getYearsOfService() {
+	return ChronoUnit.YEARS.between(hireDate, LocalDate.now());
+	}
 	
-	
-	public Funcionario(String name, double salary,CharSequence hireDate) {
+	public Employee(String name, double salary,CharSequence hireDate) {
 		setName(name);
 		setSalary(salary);
 		this.hireDate=LocalDate.parse(hireDate,DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -59,29 +59,26 @@ public class Funcionario {
 
 
 	
-	public double calculateBonus(){
-		if(yearsOfService>=5) {
-			return salary *0.20;
-	}
-		return salary *0.10;
+	public abstract double calculateBonus();
+	
 		
-		}
+
 	
 	public double calculateTax() {
 		return salary * 0.10;
 	}
 	
-	public double newSalary() {
-		if(yearsOfService>=5) {
+	public double calculateNewSalary() {
+		if(getYearsOfService() >=5) {
 			return salary *1.20;
-		}else if(yearsOfService>=3) {
+		}else if(getYearsOfService() >=3) {
 			return salary * 1.10;
 		}
 		return salary * 1.05;
 	}
 	
 	public double calculateFinalSalary() {
-		double adjustedSalary=newSalary();
+		double adjustedSalary=calculateNewSalary();
 		double bonus=calculateBonus();
 		double tax=calculateTax();
 		return adjustedSalary+bonus-tax;
