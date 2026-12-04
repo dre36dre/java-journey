@@ -1,35 +1,38 @@
 package objectorientedprogramming;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public class EmployeeTest {
 public static void main(String[] args) {
-	Employee manager=new Manager("Hugo", 10000, "25/11/2024");
 	
-	Employee developer=new Developer("Maria", 5000, "25/01/2025");
 	
-	Employee intern=new Intern("Pedro", 2000, "26/09/2026");
+	List<Employee> employees=new ArrayList<>();
 	
-	System.out.println(manager.getName());
 	
-	System.out.println("Salary: " + manager.getSalary());
-	System.out.println("Bonus: " + manager.calculateBonus());
-	System.out.println("Tax: " + manager.calculateTax());
-	System.out.println("Years: " +manager.getYearsOfService());
-	System.out.println("Final: " + manager.calculateFinalSalary());
+	employees.add(new Manager("Anderson", 50000, "20/03/1995"));
+	employees.add(new Developer("Linda", 5000, "01/04/1995"));
 	
-	System.out.println("\n"+developer.getName());
+	employees.add(new Architect("Hugo", 10000, "25/11/2024"));
 	
-	System.out.println("Salary: " + developer.getSalary());
-	System.out.println("Bonus: " + developer.calculateBonus());
-	System.out.println("Tax: " + developer.calculateTax());
-	System.out.println("Years: " + developer.getYearsOfService());
-	System.out.println("Final: " + developer.calculateFinalSalary());
+	employees.add(new Design("Maria", 5000, "25/01/2025"));
 	
-	System.out.println("\n"+intern.getName());
+	employees.add(new Engineer("Pedro", 2000, "26/09/2026"));
 	
-	System.out.println("Salary: " + intern.getSalary());
-	System.out.println("Bonus: " + intern.calculateBonus());
-	System.out.println("Tax: " + intern.calculateTax());
-	System.out.println("Years: " + intern.getYearsOfService());
-	System.out.println("Final: " + intern.calculateFinalSalary());
+	
+	employees.sort(Comparator.comparing(Employee::getYearsOfService));
+	
+	
+	
+	for(Employee employee: employees) {
+		System.out.println("Name: " +employee.getName());
+		System.out.println("Salary: "+employee.getSalary());
+		System.out.println("Years of service: "+employee.getYearsOfService());
+		System.out.println("Final Salary: " +employee.calculateFinalSalary());
+		System.out.println("==================================================");
+	}
+	
+
 }
 }
