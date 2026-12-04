@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-public abstract class  Employee implements Taxable {
+public abstract class  Employee implements Taxable, BonusEligible {
 
 	private String name;
 	private double salary;
@@ -59,7 +59,6 @@ public abstract class  Employee implements Taxable {
 
 
 	
-	public abstract double calculateBonus();
 	
 		
 
