@@ -1,13 +1,24 @@
 package objectorientedprogramming;
 
+import java.util.List;
+
+import jdk.javadoc.doclet.Reporter;
+
 public class EmployeeTest {
 
     public static void main(String[] args) {
-
+    	
+    	
+    	System.out.println(System.getProperty("java.version"));
+    	
+    	
         EmployeeRepository repository =
                 new EmployeeRepository();
-
-        repository.addEmployee(
+       
+       
+       
+       
+       repository.addEmployee(
                 new Developer(
                         "Gabriel",
                         7000,
@@ -94,7 +105,9 @@ public class EmployeeTest {
         	System.out.println("Service: "+employee.getYearsOfService());
         }
         
+        List<Employee> result=repository.findEmployeesWithSalaryGreaterThan(5000);
         
+        System.out.println("Salary greater than:"+result);
         
     }
 }

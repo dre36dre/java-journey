@@ -3,7 +3,7 @@ package objectorientedprogramming;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
+import java.util.stream.Collectors;
 public class EmployeeRepository {
 
     private List<Employee> employees = new ArrayList<>();
@@ -14,14 +14,20 @@ public class EmployeeRepository {
 
     public Employee findByName(String name) {
 
-        for (Employee employee : employees) {
+     return employees.stream()
+    		 .filter(employee -> employee.getName()
+    		 .equalsIgnoreCase(name))
+    		 .findFirst()
+    		 .orElse(null);
+    }
+    
+    public List<Employee> findEmployeesWithSalaryGreaterThan(
+            double salary) {
 
-            if (employee.getName().equalsIgnoreCase(name)) {
-                return employee;
-            }
-        }
-
-        return null;
+        return employees.stream()
+                .filter(employee ->
+                        employee.getSalary() > salary)
+                .collect(Collectors.toList());
     }
 
     public List<Employee> getEmployees() {
