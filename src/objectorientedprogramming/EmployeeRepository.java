@@ -29,6 +29,28 @@ public class EmployeeRepository {
                         employee.getSalary() > salary)
                 .collect(Collectors.toList());
     }
+    
+    public Employee findHighestSalary() {
+    	return employees.stream()
+    			.max(Comparator.comparing(Employee::getSalary))
+    			.orElse(null);
+    }
+    
+    public Employee findLowestSalary() {
+    	return employees.stream()
+    			.min(Comparator.comparing(Employee::getSalary))
+    			.orElse(null);
+    }
+    
+    
+    
+    public double totalPayroll() {
+    	return employees.stream()
+    			.mapToDouble(Employee::getSalary)
+    			.sum();
+    }
+    
+    
 
     public List<Employee> getEmployees() {
         return employees;
