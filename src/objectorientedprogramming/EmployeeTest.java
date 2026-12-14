@@ -90,7 +90,7 @@ public class EmployeeTest {
         
         System.out.println("Salary greater than:"+result);
         
-        
+        System.out.println("Total payroll: "+repository.totalPayroll());
         
         
         
