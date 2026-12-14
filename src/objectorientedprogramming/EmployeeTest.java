@@ -92,7 +92,7 @@ public class EmployeeTest {
         
         System.out.println("Total payroll: "+repository.totalPayroll());
         
-        
+        System.out.println("Average salary: "+repository.averageSalary());
         
     }
 }

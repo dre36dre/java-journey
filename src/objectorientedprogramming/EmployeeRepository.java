@@ -51,6 +51,14 @@ public class EmployeeRepository {
     }
     
     
+    
+    public double averageSalary() {
+    	return employees.stream()
+    			.mapToDouble(Employee:: getSalary)
+    			.average()
+    			.orElse(0);
+    }
+    
 
     public List<Employee> getEmployees() {
         return employees;
