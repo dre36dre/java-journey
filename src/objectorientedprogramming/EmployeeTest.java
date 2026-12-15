@@ -2,6 +2,8 @@ package objectorientedprogramming;
 
 import java.util.List;
 
+import jdk.internal.misc.FileSystemOption;
+
 
 public class EmployeeTest {
 
@@ -93,6 +95,25 @@ public class EmployeeTest {
         System.out.println("Total payroll: "+repository.totalPayroll());
         
         System.out.println("Average salary: "+repository.averageSalary());
+        
+        System.out.println("\n===============Employee names==================");
+        
+        repository.getEmployees()
+        			.stream()
+        			.map(Employee::getName)
+        			.forEach(System.out::println);
+        
+        System.out.println("\n====Employee names Uppercase====");
+        
+        repository.getEmployees()
+        			.stream()
+        			.map(employee -> employee.getName()
+        			.toUpperCase())
+        			.forEach(System.out::println);
+        
+        
+        
+        
         
     }
 }
