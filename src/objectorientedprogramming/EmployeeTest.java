@@ -1,21 +1,40 @@
 package objectorientedprogramming;
 
 import java.util.List;
+import java.util.Optional;
 
-import jdk.internal.misc.FileSystemOption;
 
 
 public class EmployeeTest {
 
     public static void main(String[] args) {
     	
+    	
+    	
+    	
+    	
     	System.out.println("TESTE MAX MIN");
     	System.out.println(System.getProperty("java.version"));
     	
     	
         EmployeeRepository repository =    new EmployeeRepository();
+ 
+        
+        System.out.println("===Optional===");
        
+        Optional<Employee> employee=repository.findEmployeeByName("Carlos");
+        
+        employee.ifPresentOrElse(
+        		e-> System.out.println("Employee found: "+e.getName()),
+        		()-> System.out.println("Not found")
+        		);
        
+        System.out.println("find by years of service");
+        
+        repository.findByYearsOfService(7)
+        .ifPresentOrElse(
+        e-> System.out.println("Found: "+e.getName() ),
+        ()-> System.out.println("Not found!") );
        
        
        repository.addEmployee( new Developer( "Gabriel",7000, "08/08/2008"));
@@ -38,6 +57,18 @@ public class EmployeeTest {
         System.out.println(lowestSalary);
         
         
+      System.out.println("====Find oldest employee====");
+        
+        repository.findOldestEmployee()
+        .ifPresent(employees-> {
+        System.out.println("Oldest employee: "+employees.getName());
+        System.out.println("Hire date: "+employees.getHireDate());
+        });
+        
+        
+        
+        
+        
         System.out.println("\n========Highest salary=============\n");
         System.out.println("Highest salary: "  +highestSalary.getName());
         System.out.println("Highest salary: "  +highestSalary.getSalary());
@@ -56,15 +87,15 @@ public class EmployeeTest {
                     found.getName() + " Found!");
         }
 
-        for (Employee employee : repository.getEmployees()) {
+        for (Employee employees : repository.getEmployees()) {
 
-            System.out.println( "Name: "   + employee.getName());
+            System.out.println( "Name: "   + employees.getName());
 
-            System.out.println("Salary: " + employee.getSalary());
+            System.out.println("Salary: " + employees.getSalary());
 
-            System.out.println("Years of service: " + employee.getYearsOfService());
+            System.out.println("Years of service: " + employees.getYearsOfService());
 
-            System.out.println("Final Salary: "  + employee.calculateFinalSalary());
+            System.out.println("Final Salary: "  + employees.calculateFinalSalary());
 
             System.out.println("================================");
         }
@@ -74,18 +105,18 @@ public class EmployeeTest {
         repository.sortBySalaryDescending();
         
         
-        for(Employee employee: repository.getEmployees()) {
-        	System.out.println("Name: "+employee.getName());
-        	System.out.println("Salary: "+employee.getSalary());
+        for(Employee employees: repository.getEmployees()) {
+        	System.out.println("Name: "+employees.getName());
+        	System.out.println("Salary: "+employees.getSalary());
         }
         
         System.out.println("=========Order by years de service==========");
         repository.sortByServiceDescending() ;
         
-        for(Employee employee: repository.getEmployees()) {
+        for(Employee employees: repository.getEmployees()) {
         	
-        	System.out.println("Name: "+employee.getName());
-        	System.out.println("Service: "+employee.getYearsOfService());
+        	System.out.println("Name: "+employees.getName());
+        	System.out.println("Service: "+employees.getYearsOfService());
         }
         
         List<Employee> result=repository.findEmployeesWithSalaryGreaterThan(5000);
@@ -107,11 +138,13 @@ public class EmployeeTest {
         
         repository.getEmployees()
         			.stream()
-        			.map(employee -> employee.getName()
+        			.map(employees -> employees.getName()
         			.toUpperCase())
         			.forEach(System.out::println);
         
         
+     
+  
         
         
         

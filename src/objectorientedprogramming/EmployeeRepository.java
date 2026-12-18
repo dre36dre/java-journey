@@ -3,6 +3,7 @@ package objectorientedprogramming;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 public class EmployeeRepository {
 
@@ -80,6 +81,38 @@ public class EmployeeRepository {
     public void sortByServiceDescending() {
     	employees.sort(Comparator.comparing(Employee::getYearsOfService).reversed());
     }
+    
+    public Optional<Employee> findEmployeeByName(String name){
+       	return employees.stream()
+       			.filter(employee -> employee.getName().equalsIgnoreCase(name))
+       			.findFirst();
+       }
+	
+    public Optional<Employee>  findBySalary(double salary){
+    	return employees.stream()
+    			.filter(employee -> employee.getSalary()==salary  )
+    			.findFirst();
+    }
+    
+    public Optional<Employee> findByYearsOfService(long years) {
+        return employees.stream()
+                .filter(employee -> employee.getYearsOfService() == years)
+                .findFirst();
+    }
+    
+    
+    public Optional<Employee> findOldestEmployee(){
+    	return employees.stream()
+    			.min(Comparator.comparing(Employee::getHireDate));
+    			
+    }
+    
+    public Optional<Employee>  findMostRecentEmployee(){
+    	return employees.stream()
+    			.max(Comparator.comparing(Employee::getHireDate));
+    }
+    
+    
     
     
     
